@@ -16,6 +16,8 @@
   --danger: #d64b55;
   --ink: #1f1307;
   --fill: 0%;
+  --weekly-progress: 0;
+  --weekly-turn: 0turn;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --ornament-image: url("assets/brand/art-nouveau-bg.png");
@@ -179,6 +181,7 @@ button { cursor: pointer; }
 }
 
 .icon-button {
+  position: relative;
   display: grid;
   width: 48px;
   height: 48px;
@@ -188,11 +191,38 @@ button { cursor: pointer; }
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(255, 248, 232, 0.12), rgba(255, 248, 232, 0.04));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 24px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.icon-button::before {
+  position: absolute;
+  inset: -1px;
+  content: "";
+  background: radial-gradient(circle at 30% 18%, rgba(255, 248, 232, 0.26), transparent 34%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.icon-button:hover {
+  border-color: rgba(246, 206, 114, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 28px rgba(0, 0, 0, 0.24), 0 0 18px rgba(246, 206, 114, 0.12);
+}
+
+.icon-button:hover::before { opacity: 1; }
+#waterButton { color: #b4f7dc; }
+#waterButton::before {
+  background:
+    radial-gradient(circle at 36% 22%, rgba(214, 255, 244, 0.4), transparent 28%),
+    radial-gradient(circle at 62% 88%, rgba(117, 213, 157, 0.28), transparent 34%);
 }
 
 .icon-button svg,
 .add-button svg,
 .tab svg {
+  position: relative;
+  z-index: 1;
   width: 22px;
   height: 22px;
   fill: none;
@@ -316,6 +346,7 @@ h2 {
 }
 
 .add-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -329,7 +360,32 @@ h2 {
     linear-gradient(180deg, #ffe17f, #ffad38 58%, #e0681b);
   font-size: 1.04rem;
   font-weight: 1000;
+  overflow: hidden;
   box-shadow: 0 0 26px rgba(255, 211, 106, 0.22), 0 18px 32px rgba(255, 143, 45, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.54);
+  isolation: isolate;
+  transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.add-button::before,
+.add-button::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.add-button::before {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.82), transparent 24%),
+    radial-gradient(circle at 84% 78%, rgba(117, 213, 157, 0.36), transparent 34%);
+  opacity: 0.42;
+}
+
+.add-button::after {
+  width: 46%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+  opacity: 0;
+  transform: translateX(-150%) skewX(-18deg);
 }
 
 .ghost { color: var(--muted); }
@@ -381,6 +437,7 @@ h2 {
   border-radius: 50%;
   background:
     radial-gradient(ellipse at 48% 42%, rgba(255, 240, 171, 0.26), transparent 42%),
+    radial-gradient(ellipse at 56% 38%, rgba(117, 213, 157, calc(0.06 + var(--weekly-progress) * 0.18)), transparent 32%),
     repeating-radial-gradient(ellipse at center, rgba(255, 211, 106, 0.16) 0 2px, transparent 2px 13px);
   filter: blur(7px) saturate(1.18);
   opacity: calc(0.32 + min(var(--intensity), 1) * 0.22);
@@ -415,7 +472,9 @@ h2 {
 .week-aura {
   width: min(72vw, 310px);
   height: min(72vw, 310px);
-  background: conic-gradient(from -90deg, var(--mint), var(--amber-2), var(--raspberry), rgba(255, 255, 255, 0.08), var(--mint));
+  background:
+    conic-gradient(from -90deg, var(--mint) 0 var(--weekly-turn), rgba(255, 248, 232, 0.08) 0 1turn),
+    conic-gradient(from -90deg, var(--mint), var(--amber-2), var(--raspberry), rgba(255, 255, 255, 0.08), var(--mint));
   opacity: 0.16;
   filter: blur(12px);
   animation: spin 30s linear infinite;
@@ -425,9 +484,12 @@ h2 {
   position: absolute;
   width: min(70vw, 310px);
   height: min(92vw, 370px);
-  border: 2px solid rgba(246, 206, 114, 0.22);
+  border: 2px solid rgba(246, 206, 114, 0.26);
   border-bottom: 0;
   border-radius: 999px 999px 34px 34px;
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(246, 206, 114, 0.08), transparent 18% 82%, rgba(117, 213, 157, 0.08), transparent 92%),
+    repeating-linear-gradient(180deg, transparent 0 32px, rgba(255, 232, 177, 0.09) 32px 33px, transparent 33px 56px);
   box-shadow: inset 0 0 0 10px rgba(117, 213, 157, 0.04), 0 0 34px rgba(246, 206, 114, 0.1);
   z-index: 0;
 }
@@ -471,19 +533,36 @@ h2 {
 
 .pour-stream {
   position: absolute;
-  top: 10px;
-  width: 34px;
-  height: 218px;
+  top: 2px;
+  width: 42px;
+  height: 236px;
   border-radius: 999px;
   background:
-    linear-gradient(90deg, transparent 0 18%, rgba(255, 248, 186, 0.72) 28%, rgba(255, 183, 55, 0.95) 48%, rgba(130, 48, 10, 0.62) 62%, transparent 78%),
-    linear-gradient(180deg, transparent, rgba(255, 211, 106, 0.92), rgba(255, 143, 45, 0));
-  filter: blur(0.35px) drop-shadow(0 0 16px rgba(255, 183, 55, 0.38));
+    linear-gradient(90deg, transparent 0 15%, rgba(255, 248, 186, 0.82) 28%, rgba(255, 183, 55, 0.98) 47%, rgba(139, 53, 10, 0.7) 64%, transparent 82%),
+    linear-gradient(180deg, transparent 0 4%, rgba(255, 229, 124, 0.95) 32%, rgba(255, 143, 45, 0.82) 76%, rgba(255, 143, 45, 0));
+  filter: blur(0.25px) drop-shadow(0 0 20px rgba(255, 183, 55, 0.46));
   opacity: 0;
   transform: translateY(-48px) rotate(2deg);
   transform-origin: top;
   z-index: 5;
 }
+
+.pour-stream::before {
+  position: absolute;
+  right: 3px;
+  bottom: 0;
+  left: 3px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 64%, rgba(255, 255, 255, 0.8) 0 8%, transparent 9%),
+    radial-gradient(circle at 54% 48%, rgba(255, 247, 190, 0.72) 0 10%, transparent 11%),
+    radial-gradient(circle at 73% 70%, rgba(255, 175, 62, 0.72) 0 9%, transparent 10%);
+  opacity: 0;
+  content: "";
+  transform: translateY(18px) scale(0.4);
+}
+
 .pour-stream::after {
   position: absolute;
   inset: 16px 9px auto;
@@ -493,7 +572,139 @@ h2 {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent 46%);
   opacity: 0.38;
 }
-.pour-stream.active { animation: pour 920ms cubic-bezier(0.16, 0.9, 0.2, 1); }
+.pour-stream.active { animation: pour 1120ms cubic-bezier(0.16, 0.9, 0.2, 1); }
+.pour-stream.active::before { animation: pourSplash 1120ms cubic-bezier(0.16, 0.9, 0.2, 1); }
+
+.water-splash {
+  position: absolute;
+  top: 58px;
+  right: 13%;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px) scale(0.64);
+  z-index: 10;
+}
+
+.water-splash::before {
+  position: absolute;
+  inset: 24px;
+  content: "";
+  border: 1px solid rgba(183, 255, 233, 0.52);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(235, 255, 249, 0.28), transparent 58%),
+    conic-gradient(from -120deg, rgba(117, 213, 157, 0), rgba(117, 213, 157, 0.54), rgba(255, 232, 177, 0.32), rgba(117, 213, 157, 0));
+  box-shadow: inset 0 0 22px rgba(117, 213, 157, 0.24), 0 0 34px rgba(117, 213, 157, 0.3);
+  transform: scale(0.2);
+}
+
+.water-splash::after {
+  position: absolute;
+  inset: 5px;
+  content: "";
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.72) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 38%, rgba(183, 255, 233, 0.78) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 78%, rgba(246, 206, 114, 0.42) 0 2px, transparent 3px);
+  filter: blur(0.2px);
+  opacity: 0;
+}
+
+.water-splash strong {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 2;
+  padding: 8px 12px;
+  border: 1px solid rgba(183, 255, 233, 0.48);
+  border-radius: 999px;
+  color: #062017;
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.92), transparent 34%),
+    linear-gradient(180deg, #d9fff0, #75d59d 58%, #2d8a63);
+  box-shadow: 0 16px 34px rgba(117, 213, 157, 0.34), 0 0 24px rgba(246, 206, 114, 0.18);
+  font-size: 0.84rem;
+  font-weight: 1000;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 18px) scale(0.72);
+}
+
+.water-splash span {
+  position: absolute;
+  left: 48%;
+  bottom: 42%;
+  width: 8px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(235, 255, 249, 0.92), rgba(117, 213, 157, 0.22));
+  box-shadow: 0 0 12px rgba(117, 213, 157, 0.45);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.6);
+}
+
+.water-splash span:nth-child(2) { --x: -52px; --y: -46px; }
+.water-splash span:nth-child(3) { --x: -22px; --y: -72px; }
+.water-splash span:nth-child(4) { --x: 16px; --y: -78px; }
+.water-splash span:nth-child(5) { --x: 50px; --y: -40px; }
+.water-splash span:nth-child(6) { --x: 4px; --y: -48px; width: 12px; height: 20px; }
+.water-splash.active { animation: waterSplash 1500ms cubic-bezier(0.16, 1, 0.3, 1); }
+.water-splash.active::before { animation: waterRing 1500ms ease-out; }
+.water-splash.active::after { animation: waterSparkle 1500ms ease-out; }
+.water-splash.active strong { animation: waterBadge 1500ms cubic-bezier(0.16, 1, 0.3, 1); }
+.water-splash.active span { animation: waterDrop 1500ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+.addition-burst {
+  position: absolute;
+  top: 46px;
+  right: 14%;
+  display: grid;
+  width: 132px;
+  height: 88px;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 18px, 0) scale(0.82) rotate(-7deg);
+  z-index: 9;
+}
+
+.addition-burst span {
+  position: relative;
+  z-index: 2;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 232, 177, 0.42);
+  border-radius: 999px;
+  color: #1b1008;
+  background:
+    radial-gradient(circle at 24% 18%, #fff8c8, transparent 36%),
+    linear-gradient(180deg, #ffe58d, #ffaf38 62%, #ce6217);
+  box-shadow: 0 16px 32px rgba(255, 143, 45, 0.34), 0 0 22px rgba(117, 213, 157, 0.2);
+  font-size: 0.92rem;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.addition-burst i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 12px rgba(117, 213, 157, 0.72);
+  opacity: 0;
+}
+
+.addition-burst i:nth-child(2) { --x: -44px; --y: -28px; background: var(--amber-2); }
+.addition-burst i:nth-child(3) { --x: 48px; --y: -20px; }
+.addition-burst i:nth-child(4) { --x: -32px; --y: 24px; }
+.addition-burst i:nth-child(5) { --x: 40px; --y: 28px; background: var(--amber-2); }
+.addition-burst.active { animation: additionBurst 1180ms cubic-bezier(0.16, 1, 0.3, 1); }
+.addition-burst.active i { animation: additionParticle 1180ms cubic-bezier(0.16, 1, 0.3, 1); }
 
 .glass {
   position: relative;
@@ -505,12 +716,14 @@ h2 {
   border-top-width: 5px;
   border-radius: 34px 34px 82px 82px / 20px 20px 98px 98px;
   background:
+    radial-gradient(ellipse at 50% 102%, rgba(117, 213, 157, 0.18), transparent 38%),
     linear-gradient(96deg, rgba(255, 255, 255, 0.34), transparent 17%, rgba(255, 255, 255, 0.06) 48%, transparent 72%, rgba(255, 255, 255, 0.18)),
     radial-gradient(ellipse at 50% 2%, rgba(255, 255, 255, 0.34), transparent 24%),
     rgba(255, 255, 255, 0.045);
   box-shadow:
     inset 18px 0 28px rgba(255, 255, 255, 0.13),
     inset -22px 0 28px rgba(56, 24, 9, 0.2),
+    inset 0 -18px 26px rgba(117, 213, 157, 0.08),
     inset 0 0 34px rgba(255, 255, 255, 0.13),
     0 30px 58px rgba(0, 0, 0, 0.4),
     0 0 42px rgba(255, 211, 106, 0.08);
@@ -557,6 +770,57 @@ h2 {
   pointer-events: none;
   z-index: 8;
 }
+
+.glass-graduations {
+  position: absolute;
+  inset: 19% 9% 17%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.glass-graduations span {
+  position: absolute;
+  right: 0;
+  left: 58%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 177, 0.56), rgba(117, 213, 157, 0.34));
+  box-shadow: 0 0 8px rgba(246, 206, 114, 0.16);
+  opacity: 0.62;
+}
+
+.glass-graduations span:nth-child(1) { top: 8%; }
+.glass-graduations span:nth-child(2) { top: 28%; left: 68%; }
+.glass-graduations span:nth-child(3) { top: 48%; }
+.glass-graduations span:nth-child(4) { top: 68%; left: 68%; }
+.glass-graduations span:nth-child(5) { top: 88%; }
+
+.glass-seal {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(246, 206, 114, 0.22);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 248, 232, 0.16), transparent 42%),
+    conic-gradient(from -90deg, rgba(117, 213, 157, 0.34), rgba(246, 206, 114, 0.16), transparent 58%, rgba(117, 213, 157, 0.28));
+  box-shadow: inset 0 0 18px rgba(255, 248, 232, 0.08), 0 0 18px rgba(117, 213, 157, 0.12);
+  opacity: calc(0.2 + min(var(--weekly-progress), 1) * 0.34);
+  pointer-events: none;
+  transform: translateX(-50%) scale(calc(0.86 + min(var(--weekly-progress), 1) * 0.14));
+  z-index: 3;
+}
+
+.glass-seal::before {
+  position: absolute;
+  inset: 16px;
+  content: "";
+  border-radius: inherit;
+  background: rgba(255, 232, 177, 0.3);
+  box-shadow: 0 0 14px rgba(246, 206, 114, 0.24);
+}
+
 .glass-shine {
   position: absolute;
   inset: 0;
@@ -972,6 +1236,32 @@ body.threshold-burst::after { animation: floorFlash 1.2s ease-out; }
 
 .drink-added .hero { animation: heroToast 980ms cubic-bezier(0.18, 0.9, 0.22, 1.08); }
 .drink-added #todayPicons { animation: numberBurst 980ms cubic-bezier(0.18, 0.9, 0.22, 1.08); }
+.drink-added .add-button {
+  animation: addButtonPress 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 0 34px rgba(117, 213, 157, 0.22),
+    0 22px 44px rgba(255, 143, 45, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.64);
+}
+.drink-added .add-button::after { animation: addButtonShine 760ms ease-out; }
+.water-added #waterButton {
+  color: #062017;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.86), transparent 32%),
+    linear-gradient(180deg, #d9fff0, #75d59d 58%, #2f9a6b);
+  animation: waterButtonReward 980ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 0 28px rgba(117, 213, 157, 0.42),
+    0 18px 34px rgba(117, 213, 157, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+.water-added #waterButton svg { animation: waterIconFloat 980ms cubic-bezier(0.16, 1, 0.3, 1); }
+.water-added .hero {
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.42),
+    0 0 calc(18px + var(--intensity) * 40px) rgba(117, 213, 157, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
 .threshold-reached .hero { animation: warningGlow calc(2.6s - var(--over-limit) * 1s) ease-in-out infinite; }
 .threshold-burst .hero { animation: thresholdKick 1.2s cubic-bezier(0.16, 1, 0.3, 1), warningGlow 2.2s ease-in-out infinite; }
 .threshold-burst #todayPicons { animation: numberBurst 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -1004,6 +1294,30 @@ body.threshold-burst::after { animation: floorFlash 1.2s ease-out; }
 
 .threshold-reached .glass { animation: glassWarning calc(1.45s - var(--over-limit) * 0.45s) ease-in-out infinite; }
 .threshold-burst .glass { animation: glassKick 1.15s cubic-bezier(0.16, 1, 0.3, 1), glassWarning 1.45s ease-in-out infinite; }
+.drink-added:not(.threshold-burst) .glass { animation: glassPourKick 1.28s cubic-bezier(0.16, 1, 0.3, 1), glassHover 5.2s ease-in-out 1.28s infinite; }
+.drink-added .glass-rim { animation: rimCatch 1.24s ease-out; }
+.drink-added .glass-shine { animation: shineSweep 1.18s ease-out, shineSweep 7.4s ease-in-out 1.18s infinite; }
+.drink-added .liquid {
+  animation: liquidSurge 1.28s cubic-bezier(0.16, 1, 0.3, 1), liquidGlow 3.2s ease-in-out 1.28s infinite;
+  filter: saturate(1.22) brightness(1.06);
+}
+.drink-added .wave-front { animation: waveImpact 1.24s cubic-bezier(0.16, 1, 0.3, 1), wave 4.6s ease-in-out 1.24s infinite; }
+.drink-added .wave-back { animation: waveImpactBack 1.34s cubic-bezier(0.16, 1, 0.3, 1), wave 6.3s ease-in-out 1.34s infinite reverse; }
+.drink-added .foam { animation: foamLift 1.22s cubic-bezier(0.16, 1, 0.3, 1); }
+.drink-added .foam span { animation: foamBloom 1.22s cubic-bezier(0.16, 1, 0.3, 1), foam 2.6s ease-in-out 1.22s infinite; }
+.drink-added .bubble {
+  animation-duration: calc(var(--duration) * 0.42);
+  border-color: rgba(255, 248, 218, 0.94);
+  box-shadow: inset -1px -2px 4px rgba(255, 143, 45, 0.2), 0 0 12px rgba(255, 248, 218, 0.26);
+}
+.drink-added .stage-caustics { animation: causticPour 1.28s ease-out, causticPulse 4.8s ease-in-out 1.28s infinite; }
+.drink-added .glass-shadow { animation: glassShadowKick 1.28s cubic-bezier(0.16, 1, 0.3, 1); }
+.water-added:not(.drink-added) .glass { animation: glassWaterReward 1.42s cubic-bezier(0.16, 1, 0.3, 1), glassHover 5.2s ease-in-out 1.42s infinite; }
+.water-added .glass-rim { animation: waterRimGlow 1.42s ease-out; }
+.water-added .glass-seal { animation: waterSealPulse 1.42s cubic-bezier(0.16, 1, 0.3, 1); }
+.water-added .glass-shine { animation: waterShine 1.42s ease-out, shineSweep 7.4s ease-in-out 1.42s infinite; }
+.water-added .stage-caustics { animation: waterCaustic 1.42s ease-out, causticPulse 4.8s ease-in-out 1.42s infinite; }
+.water-added .orbit-two { border-color: rgba(183, 255, 233, 0.44); filter: drop-shadow(0 0 12px rgba(117, 213, 157, 0.22)); }
 .threshold-reached .liquid { animation-duration: calc(2s - var(--over-limit) * 0.5s); filter: saturate(1.32) brightness(1.08); }
 .threshold-reached .wave { animation-duration: calc(2.8s - var(--over-limit) * 0.8s); }
 .threshold-reached .wave-back { animation-duration: calc(3.4s - var(--over-limit) * 0.9s); }
@@ -1163,6 +1477,7 @@ body.threshold-burst::after { animation: floorFlash 1.2s ease-out; }
 @keyframes linePulse { 0%, 100% { filter: brightness(1); transform: rotate(-28deg) translateX(0); } 50% { filter: brightness(1.25); transform: rotate(-18deg) translateX(3px); } }
 @keyframes glassWarning { 0%, 100% { transform: perspective(760px) rotateX(-5deg) translate3d(0, 0, 0); } 25% { transform: perspective(760px) rotateX(-5deg) translate3d(calc(-2px - var(--over-limit) * 4px), -5px, 0) rotateZ(-0.6deg); } 50% { transform: perspective(760px) rotateX(-5deg) translate3d(0, -9px, 0); } 75% { transform: perspective(760px) rotateX(-5deg) translate3d(calc(2px + var(--over-limit) * 4px), -4px, 0) rotateZ(0.6deg); } }
 @keyframes glassKick { 0% { transform: perspective(760px) rotateX(-5deg) translateY(0) scale(1); } 30% { transform: perspective(760px) rotateX(-5deg) translateY(-18px) scale(1.035) rotateZ(-1.5deg); } 62% { transform: perspective(760px) rotateX(-5deg) translateY(5px) scale(0.988) rotateZ(1deg); } 100% { transform: perspective(760px) rotateX(-5deg) translateY(0) scale(1); } }
+@keyframes glassPourKick { 0% { transform: perspective(760px) rotateX(-5deg) translateY(0) scale(1); filter: saturate(1); } 18% { transform: perspective(760px) rotateX(-5deg) translateY(-12px) scale(1.025) rotateZ(-1deg); filter: saturate(1.18); } 42% { transform: perspective(760px) rotateX(-5deg) translateY(5px) scale(0.992) rotateZ(0.8deg); } 68% { transform: perspective(760px) rotateX(-5deg) translateY(-4px) scale(1.008) rotateZ(-0.35deg); } 100% { transform: perspective(760px) rotateX(-5deg) translateY(0) scale(1); filter: saturate(1); } }
 @keyframes floorFlash { 0% { opacity: 0.35; filter: saturate(1); } 22% { opacity: 1; filter: saturate(1.8); } 100% { opacity: 0.78; filter: saturate(1); } }
 @keyframes thresholdToast { 0% { opacity: 0; transform: translateY(20px) scale(0.92); } 12%, 82% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-10px) scale(0.98); } }
 @keyframes frameDrift { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(8deg) scale(1.05); } }
@@ -1182,15 +1497,44 @@ body.threshold-burst::after { animation: floorFlash 1.2s ease-out; }
 @keyframes shineSweep { 0%, 100% { background-position: 0 0, 120% 0; opacity: 0.82; } 48% { background-position: 0 0, -70% 0; opacity: 1; } }
 @keyframes dropletSlide { 0%, 24% { opacity: 0; transform: translateY(-3px) scaleY(0.72); } 36% { opacity: 0.44; } 78% { opacity: 0.18; transform: translateY(24px) scaleY(1.2); } 100% { opacity: 0; transform: translateY(36px) scaleY(0.8); } }
 @keyframes causticPulse { 0%, 100% { transform: perspective(580px) rotateX(64deg) scale(0.96); opacity: calc(0.3 + min(var(--intensity), 1) * 0.18); } 50% { transform: perspective(580px) rotateX(64deg) scale(1.05) rotateZ(2deg); opacity: calc(0.44 + min(var(--intensity), 1) * 0.24); } }
-@keyframes pour { 0% { opacity: 0; transform: translateY(-72px) scaleY(0.1); } 18% { opacity: 1; } 72% { opacity: 1; transform: translateY(54px) scaleY(1); } 100% { opacity: 0; transform: translateY(96px) scaleY(0.12); } }
+@keyframes pour { 0% { opacity: 0; transform: translateY(-96px) scaleY(0.05) rotate(2deg); filter: blur(0.6px) drop-shadow(0 0 10px rgba(255, 183, 55, 0.18)); } 14% { opacity: 1; transform: translateY(-42px) scaleY(0.72) rotate(1deg); } 54% { opacity: 1; transform: translateY(34px) scaleY(1.08) rotate(-0.8deg); filter: blur(0.18px) drop-shadow(0 0 24px rgba(255, 183, 55, 0.55)); } 78% { opacity: 0.9; transform: translateY(74px) scaleY(0.86) rotate(0.5deg); } 100% { opacity: 0; transform: translateY(112px) scaleY(0.08) rotate(0deg); filter: blur(0.8px) drop-shadow(0 0 8px rgba(255, 183, 55, 0)); } }
+@keyframes pourSplash { 0%, 42% { opacity: 0; transform: translateY(24px) scale(0.4); } 58% { opacity: 1; transform: translateY(6px) scale(1.22); } 84% { opacity: 0.62; transform: translateY(-10px) scale(1.08); } 100% { opacity: 0; transform: translateY(-18px) scale(0.82); } }
+@keyframes waterSplash { 0% { opacity: 0; transform: translateY(28px) scale(0.62) rotate(-8deg); filter: blur(2px); } 16% { opacity: 1; transform: translateY(2px) scale(1.04) rotate(-2deg); filter: blur(0); } 42% { opacity: 1; transform: translateY(-8px) scale(1.02) rotate(2deg); } 100% { opacity: 0; transform: translateY(-42px) scale(0.82) rotate(8deg); filter: blur(1.5px); } }
+@keyframes waterRing { 0% { opacity: 0; transform: scale(0.16) rotate(-80deg); } 22% { opacity: 1; } 72% { opacity: 0.72; transform: scale(1.28) rotate(24deg); } 100% { opacity: 0; transform: scale(1.52) rotate(80deg); } }
+@keyframes waterSparkle { 0%, 16% { opacity: 0; transform: scale(0.78) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.18) rotate(34deg); } }
+@keyframes waterBadge { 0% { opacity: 0; transform: translate(-50%, 22px) scale(0.62) rotate(-8deg); } 18% { opacity: 1; transform: translate(-50%, 0) scale(1.12) rotate(-2deg); } 46% { opacity: 1; transform: translate(-50%, -8px) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(-50%, -44px) scale(0.86) rotate(5deg); } }
+@keyframes waterDrop { 0%, 12% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.52); } 26% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--x), var(--y), 0) scale(0.94) rotate(18deg); } }
 @keyframes wave { 0%, 100% { transform: translateX(-7%) rotate(0deg); } 50% { transform: translateX(7%) rotate(1deg); } }
 @keyframes foam { 0%, 100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-3px) scaleX(1.08); } }
 @keyframes bubble { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); } 18% { opacity: 0.8; } 100% { opacity: 0; transform: translate3d(var(--drift), -230px, 0) scale(1.2); } }
+@keyframes additionBurst { 0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.78) rotate(-9deg); filter: blur(2px); } 18% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.08) rotate(-5deg); filter: blur(0); } 46% { opacity: 1; transform: translate3d(0, -8px, 0) scale(1) rotate(-3deg); } 100% { opacity: 0; transform: translate3d(0, -42px, 0) scale(0.9) rotate(2deg); filter: blur(1px); } }
+@keyframes additionParticle { 0%, 14% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); } 28% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--x), var(--y), 0) scale(0.9); } }
+@keyframes addButtonPress { 0% { transform: translateY(0) scale(1); filter: saturate(1); } 28% { transform: translateY(-2px) scale(1.045); filter: saturate(1.28) brightness(1.05); } 62% { transform: translateY(1px) scale(0.992); } 100% { transform: translateY(0) scale(1); filter: saturate(1); } }
+@keyframes addButtonShine { 0% { opacity: 0; transform: translateX(-155%) skewX(-18deg); } 24% { opacity: 0.78; } 100% { opacity: 0; transform: translateX(250%) skewX(-18deg); } }
+@keyframes waterButtonReward { 0% { transform: translateY(0) scale(1); filter: saturate(1); } 24% { transform: translateY(-5px) scale(1.12) rotate(-5deg); filter: saturate(1.28) brightness(1.08); } 54% { transform: translateY(2px) scale(0.95) rotate(3deg); } 78% { transform: translateY(-1px) scale(1.03) rotate(-1deg); } 100% { transform: translateY(0) scale(1); filter: saturate(1); } }
+@keyframes waterIconFloat { 0% { transform: translateY(0) scale(1); } 34% { transform: translateY(-4px) scale(1.18); } 68% { transform: translateY(2px) scale(0.94); } 100% { transform: translateY(0) scale(1); } }
+@keyframes rimCatch { 0% { opacity: 0.78; transform: scaleX(1); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 5px 12px rgba(255, 211, 106, 0.1); } 32% { opacity: 1; transform: scaleX(1.06); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 0 24px rgba(255, 232, 177, 0.42), 0 0 34px rgba(117, 213, 157, 0.16); } 100% { opacity: 0.78; transform: scaleX(1); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 5px 12px rgba(255, 211, 106, 0.1); } }
+@keyframes waterRimGlow { 0% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 5px 12px rgba(255, 211, 106, 0.1); } 34% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.78), 0 0 28px rgba(183, 255, 233, 0.5), 0 0 42px rgba(117, 213, 157, 0.28); } 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 5px 12px rgba(255, 211, 106, 0.1); } }
+@keyframes liquidSurge { 0% { transform: translateY(0) scaleX(1); filter: saturate(1); } 24% { transform: translateY(-10px) scaleX(1.025); filter: saturate(1.34) brightness(1.08); } 50% { transform: translateY(4px) scaleX(0.986); } 78% { transform: translateY(-2px) scaleX(1.008); } 100% { transform: translateY(0) scaleX(1); filter: saturate(1); } }
+@keyframes waveImpact { 0% { transform: translateX(-7%) rotate(0deg) scaleY(1); } 24% { transform: translateX(10%) rotate(2.2deg) scaleY(1.22); } 50% { transform: translateX(-11%) rotate(-1.4deg) scaleY(0.92); } 78% { transform: translateX(5%) rotate(0.7deg) scaleY(1.04); } 100% { transform: translateX(-7%) rotate(0deg) scaleY(1); } }
+@keyframes waveImpactBack { 0% { transform: translateX(7%) rotate(0deg) scaleY(1); } 24% { transform: translateX(-12%) rotate(-2deg) scaleY(1.14); } 56% { transform: translateX(10%) rotate(1deg) scaleY(0.96); } 100% { transform: translateX(7%) rotate(0deg) scaleY(1); } }
+@keyframes foamLift { 0% { transform: translateY(0); filter: saturate(1); } 28% { transform: translateY(-10px); filter: saturate(1.2) brightness(1.05); } 58% { transform: translateY(4px); } 100% { transform: translateY(0); filter: saturate(1); } }
+@keyframes foamBloom { 0% { transform: translateY(0) scale(0.92, 0.76); opacity: 0.72; } 26% { transform: translateY(-9px) scale(1.1, 1.22); opacity: 1; } 58% { transform: translateY(2px) scale(0.96, 0.94); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes causticPour { 0% { opacity: calc(0.3 + min(var(--intensity), 1) * 0.18); transform: perspective(580px) rotateX(64deg) scale(0.96); } 36% { opacity: 0.72; transform: perspective(580px) rotateX(64deg) scale(1.13) rotateZ(4deg); filter: blur(5px) saturate(1.45); } 100% { opacity: calc(0.3 + min(var(--intensity), 1) * 0.18); transform: perspective(580px) rotateX(64deg) scale(0.96); } }
+@keyframes glassShadowKick { 0% { transform: translateY(14px) scaleX(1); opacity: 1; } 30% { transform: translateY(19px) scaleX(1.18); opacity: 0.82; } 58% { transform: translateY(11px) scaleX(0.92); opacity: 1; } 100% { transform: translateY(14px) scaleX(1); opacity: 1; } }
+@keyframes glassWaterReward { 0% { transform: perspective(760px) rotateX(-5deg) translateY(0) scale(1); filter: saturate(1); } 24% { transform: perspective(760px) rotateX(-5deg) translateY(-10px) scale(1.018); filter: saturate(1.18) brightness(1.07); } 54% { transform: perspective(760px) rotateX(-5deg) translateY(3px) scale(0.992); } 100% { transform: perspective(760px) rotateX(-5deg) translateY(0) scale(1); filter: saturate(1); } }
+@keyframes waterSealPulse { 0% { opacity: calc(0.2 + min(var(--weekly-progress), 1) * 0.34); transform: translateX(-50%) scale(calc(0.86 + min(var(--weekly-progress), 1) * 0.14)); } 34% { opacity: 0.82; transform: translateX(-50%) scale(1.18); box-shadow: inset 0 0 18px rgba(255, 248, 232, 0.18), 0 0 32px rgba(117, 213, 157, 0.36); } 100% { opacity: calc(0.2 + min(var(--weekly-progress), 1) * 0.34); transform: translateX(-50%) scale(calc(0.86 + min(var(--weekly-progress), 1) * 0.14)); } }
+@keyframes waterShine { 0% { opacity: 0.78; background-position: 0 0, 120% 0; } 32% { opacity: 1; background-position: 0 0, -80% 0; filter: hue-rotate(24deg) saturate(1.2); } 100% { opacity: 0.82; background-position: 0 0, 120% 0; filter: none; } }
+@keyframes waterCaustic { 0% { opacity: calc(0.3 + min(var(--intensity), 1) * 0.18); transform: perspective(580px) rotateX(64deg) scale(0.96); } 35% { opacity: 0.84; transform: perspective(580px) rotateX(64deg) scale(1.18) rotateZ(-5deg); filter: blur(5px) saturate(1.8); } 100% { opacity: calc(0.3 + min(var(--intensity), 1) * 0.18); transform: perspective(580px) rotateX(64deg) scale(0.96); } }
 
 @media (max-width: 620px) {
   .app-shell { padding-right: 12px; padding-left: 12px; }
   .hero { grid-template-columns: 1fr; min-height: auto; padding: 22px 16px 18px; }
   .glass-stage { order: -1; min-height: 315px; }
+  .water-splash { top: 34px; right: 3%; width: 128px; height: 128px; }
+  .water-splash strong { font-size: 0.78rem; }
+  .addition-burst { top: 32px; right: 6%; width: 118px; transform: translate3d(0, 18px, 0) scale(0.78) rotate(-7deg); }
+  .addition-burst span { padding: 7px 11px; font-size: 0.84rem; }
   .counter-stack { text-align: center; }
   .hero-actions,
   .format-strip { justify-content: center; }
