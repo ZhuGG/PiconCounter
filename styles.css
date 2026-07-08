@@ -20,7 +20,7 @@
   --weekly-turn: 0turn;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
-  --ornament-image: url("assets/brand/art-nouveau-bg.png");
+  --ornament-image: url("assets/brand/hero-background.png");
   font-family:
     "Trebuchet MS", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
@@ -57,12 +57,12 @@ body::after {
 
 body::before {
   background:
-    radial-gradient(ellipse at center, rgba(13, 9, 5, 0.94) 0 30%, rgba(13, 9, 5, 0.82) 60%, rgba(13, 9, 5, 0.92) 100%),
-    linear-gradient(to bottom, rgba(13, 9, 5, 0.72), rgba(13, 9, 5, 0.96)),
-    var(--ornament-image) center top / min(1120px, 112vw) auto no-repeat;
+    radial-gradient(ellipse at center, rgba(13, 9, 5, 0.68) 0 30%, rgba(13, 9, 5, 0.54) 60%, rgba(13, 9, 5, 0.82) 100%),
+    linear-gradient(to bottom, rgba(13, 9, 5, 0.34), rgba(13, 9, 5, 0.82)),
+    var(--ornament-image) center -18px / min(1180px, 124vw) auto no-repeat;
   background-attachment: scroll;
   background-blend-mode: normal, normal, normal;
-  opacity: 0.55;
+  opacity: 0.84;
   animation: none;
   transform: none;
   will-change: auto;
@@ -183,39 +183,55 @@ button { cursor: pointer; }
 .icon-button {
   position: relative;
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   place-items: center;
   flex: 0 0 auto;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255, 248, 232, 0.12), rgba(255, 248, 232, 0.04));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(246, 206, 114, 0.46);
+  border-radius: 17px;
+  color: #f3d7a2;
+  background:
+    linear-gradient(145deg, rgba(255, 232, 177, 0.1), transparent 40%),
+    radial-gradient(circle at 50% 112%, rgba(201, 113, 22, 0.34), transparent 46%),
+    linear-gradient(180deg, rgba(38, 29, 16, 0.96), rgba(15, 11, 7, 0.98));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 232, 0.08),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.24),
+    0 12px 24px rgba(0, 0, 0, 0.24);
   overflow: hidden;
   transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .icon-button::before {
   position: absolute;
-  inset: -1px;
+  inset: 5px;
   content: "";
-  background: radial-gradient(circle at 30% 18%, rgba(255, 248, 232, 0.26), transparent 34%);
-  opacity: 0;
+  border: 1px solid rgba(246, 206, 114, 0.2);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 248, 232, 0.28), transparent 30%),
+    linear-gradient(135deg, transparent 0 28%, rgba(246, 206, 114, 0.2) 29% 31%, transparent 32% 100%);
+  opacity: 0.72;
   pointer-events: none;
   transition: opacity 180ms ease;
 }
 
 .icon-button:hover {
-  border-color: rgba(246, 206, 114, 0.36);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 28px rgba(0, 0, 0, 0.24), 0 0 18px rgba(246, 206, 114, 0.12);
+  border-color: rgba(246, 206, 114, 0.72);
+  color: #ffe7ac;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 232, 0.14),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.18),
+    0 16px 28px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(246, 206, 114, 0.18);
 }
 
 .icon-button:hover::before { opacity: 1; }
 #waterButton { color: #b4f7dc; }
 #waterButton::before {
   background:
-    radial-gradient(circle at 36% 22%, rgba(214, 255, 244, 0.4), transparent 28%),
-    radial-gradient(circle at 62% 88%, rgba(117, 213, 157, 0.28), transparent 34%);
+    radial-gradient(circle at 36% 22%, rgba(214, 255, 244, 0.42), transparent 28%),
+    radial-gradient(circle at 62% 88%, rgba(117, 213, 157, 0.34), transparent 34%);
 }
 
 .icon-button svg,
@@ -251,10 +267,10 @@ button { cursor: pointer; }
   border: 1px solid rgba(255, 232, 177, 0.22);
   border-radius: 48px 48px 34px 34px / 64px 64px 30px 30px;
   background:
-    linear-gradient(135deg, rgba(255, 248, 232, 0.16), rgba(255, 248, 232, 0.03)),
+    linear-gradient(135deg, rgba(255, 248, 232, 0.09), rgba(255, 248, 232, 0.02)),
     radial-gradient(circle at 82% 24%, rgba(134, 216, 255, 0.16), transparent 16rem),
     radial-gradient(circle at 42% 82%, rgba(255, 155, 36, 0.14), transparent 18rem),
-    rgba(25, 15, 10, 0.52);
+    rgba(25, 15, 10, 0.34);
   box-shadow: 0 34px 100px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
 }
@@ -350,18 +366,25 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 142px;
+  min-width: 158px;
   height: 58px;
   gap: 9px;
-  border-radius: 24px 24px 16px 16px / 28px 28px 14px 14px;
+  border: 1px solid rgba(255, 246, 177, 0.62);
+  border-radius: 28px 28px 19px 19px / 32px 32px 17px 17px;
   color: var(--ink);
   background:
-    radial-gradient(circle at 30% 18%, #fff7bb, transparent 32%),
-    linear-gradient(180deg, #ffe17f, #ffad38 58%, #e0681b);
+    radial-gradient(circle at 28% 14%, #fff8c8, transparent 28%),
+    radial-gradient(circle at 86% 84%, rgba(143, 92, 28, 0.42), transparent 32%),
+    linear-gradient(180deg, #ffe680 0%, #f8b638 52%, #d66b12 100%);
   font-size: 1.04rem;
   font-weight: 1000;
   overflow: hidden;
-  box-shadow: 0 0 26px rgba(255, 211, 106, 0.22), 0 18px 32px rgba(255, 143, 45, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.54);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 0 28px rgba(255, 211, 106, 0.28),
+    0 18px 34px rgba(255, 143, 45, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    inset 0 -5px 12px rgba(112, 45, 3, 0.22);
   isolation: isolate;
   transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
@@ -376,9 +399,11 @@ h2 {
 
 .add-button::before {
   background:
+    linear-gradient(90deg, transparent 7%, rgba(64, 33, 5, 0.4) 7.5% 8%, transparent 8.5% 91.5%, rgba(64, 33, 5, 0.4) 92% 92.5%, transparent 93%),
+    linear-gradient(180deg, rgba(255, 248, 232, 0.46), transparent 33%),
     radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.82), transparent 24%),
-    radial-gradient(circle at 84% 78%, rgba(117, 213, 157, 0.36), transparent 34%);
-  opacity: 0.42;
+    radial-gradient(circle at 84% 78%, rgba(117, 213, 157, 0.26), transparent 34%);
+  opacity: 0.56;
 }
 
 .add-button::after {
@@ -982,29 +1007,49 @@ h2 {
   z-index: 10;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 7px;
+  gap: 6px;
   margin: 0 -2px 14px;
   padding: 9px 2px;
   background: linear-gradient(180deg, rgba(9, 7, 6, 0.96), rgba(9, 7, 6, 0.72));
   backdrop-filter: blur(18px);
 }
 .tab {
+  position: relative;
   display: grid;
   min-width: 0;
   min-height: 60px;
   place-items: center;
   gap: 4px;
-  border: 1px solid rgba(255, 248, 232, 0.12);
-  border-radius: 20px;
-  color: var(--muted);
-  background: rgba(255, 247, 231, 0.045);
+  border: 1px solid rgba(246, 206, 114, 0.3);
+  border-radius: 18px;
+  color: #d9bd87;
+  background:
+    linear-gradient(145deg, rgba(255, 232, 177, 0.08), transparent 44%),
+    linear-gradient(180deg, rgba(38, 29, 16, 0.94), rgba(13, 10, 7, 0.96));
   font-size: 0.76rem;
   font-weight: 900;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.05), 0 10px 22px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+.tab::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(246, 206, 114, 0.12);
+  border-radius: 13px;
+  background: radial-gradient(circle at 50% 0, rgba(246, 206, 114, 0.18), transparent 42%);
+  content: "";
 }
 .tab.active {
-  color: var(--ink);
-  background: linear-gradient(180deg, #fff0a3, #75d59d);
-  box-shadow: 0 14px 26px rgba(140, 255, 208, 0.2);
+  color: #fff8e7;
+  border-color: rgba(164, 255, 203, 0.64);
+  background:
+    radial-gradient(circle at 26% 12%, rgba(221, 255, 235, 0.58), transparent 24%),
+    linear-gradient(180deg, #1d6b49, #17482f 58%, #0f2619);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+  box-shadow:
+    inset 0 0 0 1px rgba(221, 255, 235, 0.14),
+    0 14px 26px rgba(117, 213, 157, 0.2),
+    0 0 22px rgba(117, 213, 157, 0.16);
 }
 
 .view { display: none; gap: 14px; }
@@ -1013,7 +1058,15 @@ h2 {
 .compact-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .panel {
   padding: 17px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 42px rgba(0, 0, 0, 0.2);
+  border-color: rgba(246, 206, 114, 0.26);
+  background:
+    linear-gradient(145deg, rgba(255, 232, 177, 0.08), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(201, 113, 22, 0.12), transparent 34%),
+    var(--panel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 248, 232, 0.035),
+    0 18px 42px rgba(0, 0, 0, 0.2);
 }
 .dashboard-hero-panel {
   display: grid;
@@ -1021,7 +1074,11 @@ h2 {
   align-items: center;
   gap: 16px;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(255, 211, 106, 0.18), rgba(140, 255, 208, 0.08)), var(--panel);
+  border-color: rgba(246, 206, 114, 0.34);
+  background:
+    radial-gradient(circle at 88% 22%, rgba(117, 213, 157, 0.12), transparent 28%),
+    linear-gradient(135deg, rgba(255, 211, 106, 0.2), rgba(140, 255, 208, 0.08)),
+    var(--panel);
 }
 .dashboard-hero-panel p,
 .rhythm-panel p,
@@ -1034,8 +1091,14 @@ h2 {
   height: 122px;
   place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle at center, #120c08 0 53%, transparent 55%), conic-gradient(var(--mint) 0deg, var(--amber-2) var(--gauge), rgba(255, 248, 232, 0.12) var(--gauge) 360deg);
-  box-shadow: 0 0 24px rgba(140, 255, 208, 0.18), inset 0 0 20px rgba(255, 211, 106, 0.08);
+  border: 1px solid rgba(246, 206, 114, 0.34);
+  background:
+    radial-gradient(circle at center, #120c08 0 48%, transparent 50%),
+    conic-gradient(var(--mint) 0deg, var(--amber-2) var(--gauge), rgba(255, 248, 232, 0.12) var(--gauge) 360deg);
+  box-shadow:
+    0 0 24px rgba(140, 255, 208, 0.18),
+    inset 0 0 20px rgba(255, 211, 106, 0.08),
+    inset 0 0 0 7px rgba(0, 0, 0, 0.22);
 }
 .gauge::after { position: absolute; inset: 12px; content: ""; border: 1px solid rgba(255, 211, 106, 0.24); border-radius: 50%; }
 .gauge span { position: relative; z-index: 1; color: var(--amber-2); font-size: 1.45rem; font-weight: 1000; text-shadow: 0 0 16px rgba(255, 211, 106, 0.4); }
@@ -1170,14 +1233,47 @@ h2 {
 .log-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 12px; border: 1px solid rgba(255, 248, 232, 0.12); border-radius: 20px; background: rgba(255, 247, 231, 0.045); }
 .log-item small { margin-top: 3px; color: var(--muted); }
 .log-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; min-height: 38px; padding: 8px 10px; border-radius: 999px; color: var(--ink); background: var(--amber-2); font-size: 0.86rem; font-weight: 1000; white-space: nowrap; }
-.text-button { min-height: 43px; padding: 10px 13px; border: 1px solid rgba(255, 248, 232, 0.18); border-radius: 16px; background: rgba(255, 247, 231, 0.08); font-weight: 950; }
+.text-button {
+  min-height: 43px;
+  padding: 10px 14px;
+  border: 1px solid rgba(246, 206, 114, 0.36);
+  border-radius: 16px;
+  color: #f3d7a2;
+  background:
+    linear-gradient(145deg, rgba(255, 232, 177, 0.1), transparent 42%),
+    linear-gradient(180deg, rgba(38, 29, 16, 0.94), rgba(13, 10, 7, 0.96));
+  font-weight: 950;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.05), 0 10px 20px rgba(0, 0, 0, 0.16);
+}
 .text-button.danger { color: #ffd9d9; border-color: rgba(255, 82, 105, 0.42); }
 .data-actions,
 .preset-row { flex-wrap: wrap; gap: 8px; }
 .file-button { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .file-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
-.preset { min-height: 41px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255, 247, 231, 0.07); font-weight: 950; }
-.preset.active { color: var(--ink); background: linear-gradient(90deg, var(--mint), var(--amber-2)); box-shadow: 0 0 18px rgba(140, 255, 208, 0.2); }
+.preset {
+  position: relative;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid rgba(246, 206, 114, 0.42);
+  border-radius: 999px;
+  color: #e2c38e;
+  background:
+    radial-gradient(circle at 24% 0, rgba(255, 248, 232, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(39, 29, 16, 0.98), rgba(14, 10, 7, 0.98));
+  font-weight: 950;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.05), 0 9px 20px rgba(0, 0, 0, 0.18);
+}
+.preset.active {
+  color: #102015;
+  border-color: rgba(206, 255, 220, 0.72);
+  background:
+    radial-gradient(circle at 26% 16%, rgba(245, 255, 218, 0.74), transparent 28%),
+    linear-gradient(90deg, #90ebb1, #f3d76e);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 0 20px rgba(140, 255, 208, 0.22),
+    0 12px 24px rgba(0, 0, 0, 0.18);
+}
 .recipe-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .recipe-form label { display: grid; gap: 6px; color: var(--muted); font-size: 0.78rem; font-weight: 950; text-transform: uppercase; }
 .recipe-form input { width: 100%; min-height: 50px; border: 1px solid rgba(255, 248, 232, 0.18); border-radius: 16px; padding: 10px 12px; color: var(--text); background: rgba(0, 0, 0, 0.24); font-size: 1rem; font-weight: 850; }
@@ -1374,6 +1470,9 @@ body.threshold-burst::after { animation: floorFlash 1.2s ease-out; }
   content: "";
   border: 1px solid rgba(246, 206, 114, 0.12);
   border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent 18px, rgba(246, 206, 114, 0.12) 19px 20px, transparent 21px calc(100% - 21px), rgba(246, 206, 114, 0.12) calc(100% - 20px) calc(100% - 19px), transparent calc(100% - 18px)),
+    linear-gradient(180deg, transparent 18px, rgba(246, 206, 114, 0.08) 19px 20px, transparent 21px calc(100% - 21px), rgba(246, 206, 114, 0.08) calc(100% - 20px) calc(100% - 19px), transparent calc(100% - 18px));
   pointer-events: none;
 }
 .framed-panel::after,
@@ -1392,7 +1491,10 @@ body.threshold-burst::after { animation: floorFlash 1.2s ease-out; }
   content: "";
   border: 1px solid rgba(117, 213, 157, 0.18);
   border-radius: 50% 50% 8px 50%;
-  background: radial-gradient(circle, rgba(117, 213, 157, 0.1), transparent 62%);
+  background:
+    radial-gradient(circle, rgba(117, 213, 157, 0.1), transparent 62%),
+    url("assets/ui/ornament-sheet.png") 78% 78% / 620% auto no-repeat;
+  mix-blend-mode: screen;
   animation: frameDrift 8s ease-in-out infinite;
   pointer-events: none;
 }
@@ -1642,11 +1744,15 @@ dialog select,
 }
 .quick-tags summary {
   min-height: 42px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  color: var(--muted);
-  background: rgba(255, 247, 231, 0.045);
+  padding: 10px 14px;
+  border: 1px solid rgba(246, 206, 114, 0.36);
+  border-radius: 18px;
+  color: #e2c38e;
+  background:
+    linear-gradient(145deg, rgba(255, 232, 177, 0.1), transparent 42%),
+    radial-gradient(circle at 96% 50%, rgba(117, 213, 157, 0.1), transparent 28%),
+    linear-gradient(180deg, rgba(38, 29, 16, 0.94), rgba(13, 10, 7, 0.96));
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.05), 0 10px 20px rgba(0, 0, 0, 0.16);
   cursor: pointer;
   font-weight: 900;
 }
@@ -1662,12 +1768,15 @@ dialog select,
   gap: 6px;
   min-height: 38px;
   padding: 8px 10px;
-  border: 1px solid rgba(255, 248, 232, 0.16);
+  border: 1px solid rgba(246, 206, 114, 0.3);
   border-radius: 999px;
-  background: rgba(255, 247, 231, 0.07);
-  color: var(--text);
+  background:
+    radial-gradient(circle at 24% 0, rgba(255, 248, 232, 0.14), transparent 28%),
+    linear-gradient(180deg, rgba(39, 29, 16, 0.98), rgba(14, 10, 7, 0.98));
+  color: #efd7aa;
   font-size: 0.84rem;
   font-weight: 850;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.04);
 }
 
 .log-day {
@@ -1735,7 +1844,10 @@ dialog select,
 }
 .text-button.primary {
   color: var(--ink);
-  background: linear-gradient(90deg, var(--mint), var(--amber-2));
+  border-color: rgba(206, 255, 220, 0.72);
+  background:
+    radial-gradient(circle at 26% 16%, rgba(245, 255, 218, 0.74), transparent 28%),
+    linear-gradient(90deg, var(--mint), var(--amber-2));
 }
 .drink-added .hero { animation-duration: 520ms; }
 .drink-added #todayPicons { animation-duration: 520ms; }
