@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "Picon Counter",
   "short_name": "Picon",
   "description": "Journal personnel offline, local et indicatif de verres standard.",
@@ -10,15 +10,15 @@
   "theme_color": "#0d0905",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/brand/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/brand/icon-1024.png",
-      "sizes": "1254x1254",
-      "type": "image/png",
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
