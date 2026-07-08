@@ -123,6 +123,8 @@ const refs = {
   recipeStandards: $("#recipeStandards"),
   animatedGlass: $("#animatedGlass"),
   pourStream: $("#pourStream"),
+  additionBurst: $("#additionBurst"),
+  waterSplash: $("#waterSplash"),
   thresholdAlert: $("#thresholdAlert"),
   bubbleLayer: $("#bubbleLayer"),
   installButton: $("#installButton"),
@@ -309,6 +311,7 @@ function addWater() {
   state.waters.push({ id: createId(), date: dateKey(now), time: now.toISOString() });
   saveState();
   render();
+  animateWater();
 }
 
 function clearToday() {
@@ -432,22 +435,26 @@ function render() {
 
   $("#removeButton").disabled = today.count === 0;
 
+  const weeklyGoal = getWeeklyGoal();
   const dailyPercent = (today.standardDrinks / DAILY_LIMIT) * 100;
-  const weeklyPercent = (week.standardDrinks / getWeeklyGoal()) * 100;
+  const weeklyPercent = (week.standardDrinks / weeklyGoal) * 100;
   const intensity = clamp(Math.max(dailyPercent, weeklyPercent) / 100, 0, 1.6);
   const overLimit = clamp(intensity - 1, 0, 0.6);
   document.body.style.setProperty("--intensity", intensity.toFixed(2));
   document.body.style.setProperty("--over-limit", overLimit.toFixed(2));
+  const weeklyProgress = clamp(weeklyPercent / 100, 0, 1.25);
+  document.body.style.setProperty("--weekly-progress", weeklyProgress.toFixed(2));
+  document.body.style.setProperty("--weekly-turn", `${clamp(weeklyProgress, 0, 1)}turn`);
   document.body.classList.toggle("threshold-near", intensity >= 0.72 && intensity < 1);
   document.body.classList.toggle("threshold-reached", intensity >= 1);
   refs.dailyMeter.style.width = `${clamp(dailyPercent, 0, 100)}%`;
   refs.weeklyMeter.style.width = `${clamp(weeklyPercent, 0, 100)}%`;
   refs.dailyMeterLabel.textContent = `${formatNumber(today.standardDrinks)} / ${DAILY_LIMIT}`;
-  refs.weeklyMeterLabel.textContent = `${formatNumber(week.standardDrinks)} / ${getWeeklyGoal()}`;
+  refs.weeklyMeterLabel.textContent = `${formatNumber(week.standardDrinks)} / ${weeklyGoal}`;
 
-  const dailyFill = today.count === 0 ? 0 : clamp((today.standardDrinks / DAILY_LIMIT) * 86 + 10, 10, 96);
-  document.documentElement.style.setProperty("--fill", `${dailyFill}%`);
-  refs.animatedGlass.classList.toggle("has-liquid", today.count > 0);
+  const weeklyFill = week.standardDrinks === 0 ? 0 : clamp((week.standardDrinks / weeklyGoal) * 86 + 10, 10, 96);
+  document.documentElement.style.setProperty("--fill", `${weeklyFill}%`);
+  refs.animatedGlass.classList.toggle("has-liquid", week.standardDrinks > 0);
 
   renderStatus(today, week);
   renderRhythm(today);
@@ -841,14 +848,31 @@ function uniqueDays() {
 
 function animatePour() {
   refs.pourStream.classList.remove("active");
+  refs.additionBurst?.classList.remove("active");
   document.body.classList.remove("drink-added", "threshold-burst");
   void refs.pourStream.offsetWidth;
   refs.pourStream.classList.add("active");
+  refs.additionBurst?.classList.add("active");
   document.body.classList.add("drink-added");
   if (document.body.classList.contains("threshold-reached")) {
     document.body.classList.add("threshold-burst");
   }
-  window.setTimeout(() => document.body.classList.remove("drink-added", "threshold-burst"), 1250);
+  window.setTimeout(() => {
+    document.body.classList.remove("drink-added", "threshold-burst");
+    refs.additionBurst?.classList.remove("active");
+  }, 1500);
+}
+
+function animateWater() {
+  refs.waterSplash?.classList.remove("active");
+  document.body.classList.remove("water-added");
+  if (refs.waterSplash) void refs.waterSplash.offsetWidth;
+  refs.waterSplash?.classList.add("active");
+  document.body.classList.add("water-added");
+  window.setTimeout(() => {
+    document.body.classList.remove("water-added");
+    refs.waterSplash?.classList.remove("active");
+  }, 1600);
 }
 
 function animateThresholdAlert() {
