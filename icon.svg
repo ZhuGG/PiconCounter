@@ -1,28 +1,6 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Picon Counter</title>
-  <desc id="desc">Icone de suivi responsable sombre, or et verte avec jauge et monogramme PC.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0704"/>
-      <stop offset="0.6" stop-color="#211407"/>
-      <stop offset="1" stop-color="#321808"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff1b0"/>
-      <stop offset="0.54" stop-color="#f6ce72"/>
-      <stop offset="1" stop-color="#c97116"/>
-    </linearGradient>
-    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c7ffe7"/>
-      <stop offset="1" stop-color="#75d59d"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="178" fill="none" stroke="#3a2717" stroke-width="22"/>
-  <path d="M256 78a178 178 0 1 1-128 302" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
-  <path d="M378 132a178 178 0 0 1 52 126" fill="none" stroke="url(#mint)" stroke-width="18" stroke-linecap="round"/>
-  <path d="M356 256l34 34 70-88" fill="none" stroke="url(#mint)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="108" y="300" fill="#fff8e7" font-family="Trebuchet MS, Arial, sans-serif" font-size="142" font-weight="900" letter-spacing="-10">PC</text>
-  <path d="M126 338h164" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
-  <path d="M326 342h54l-8 54h-38Z" fill="#d87318" opacity="0.85"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <circle fill="#086459" cx="32" cy="32" r="32"/>
+ <circle fill="#ffbf70" cx="33" cy="26" r="12"/>
+ <path d="M5 35C23 20 34 47 59 29M10 44C26 32 36 53 54 40" fill="none" stroke="#086459" stroke-width="10"/>
+ <path d="M9 35C25 24 33 47 55 31M14 44C26 37 37 53 50 42" stroke="#fff" stroke-width="4.3" stroke-linecap="round" fill="none"/>
 </svg>
